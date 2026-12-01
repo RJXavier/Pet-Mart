@@ -1,0 +1,17 @@
+# PetSmart - Apache protection rules (XAMPP / WAMP / shared hosting).
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Block internal folders and files from the web.
+    RewriteRule ^(includes|database|storage)(/|$) - [F,L]
+    RewriteRule ^(config\.php|router\.php|README\.md)$ - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    <FilesMatch "^(config\.php|router\.php|README\.md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

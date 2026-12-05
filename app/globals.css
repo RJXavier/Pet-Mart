@@ -2041,9 +2041,9 @@ html.splash-out .intro { animation: splash-out 0.85s cubic-bezier(0.7, 0, 0.2, 1
 }
 .intro__enter::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); clip-path: circle(0% at 50% 100%); transition: clip-path 0.5s var(--ease); }
 .intro__enter b { font-weight: 400; color: var(--red); transition: color 0.3s, rotate 0.4s var(--ease); }
-.intro__enter:hover, .intro__enter:focus-visible { color: #fff; border-color: var(--red); outline: none; }
-.intro__enter:hover::before, .intro__enter:focus-visible::before { clip-path: circle(150% at 50% 100%); }
-.intro__enter:hover b, .intro__enter:focus-visible b { color: #fff; rotate: -45deg; }
+.intro__enter:hover, .intro__enter:focus-visible, html.splash-out .intro__enter { color: #fff; border-color: var(--red); outline: none; }
+.intro__enter:hover::before, .intro__enter:focus-visible::before, html.splash-out .intro__enter::before { clip-path: circle(150% at 50% 100%); }
+.intro__enter:hover b, .intro__enter:focus-visible b, html.splash-out .intro__enter b { color: #fff; rotate: -45deg; }
 .intro__enter:active { scale: 0.97; }
 .intro:has(.intro__enter:hover) .splash__frame { scale: 1.12; }
 @keyframes enter-in { from { opacity: 0; translate: 0 24px; } }
@@ -2055,8 +2055,8 @@ html.splash-out .intro { animation: splash-out 0.85s cubic-bezier(0.7, 0, 0.2, 1
   to { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); }
 }
 /* the hero waits for the splash */
-html.splash [data-enter] .line,
-html.splash [data-enter] .enter { animation-play-state: paused; }
+html.splash:not(.splash-out) [data-enter] .line,
+html.splash:not(.splash-out) [data-enter] .enter { animation-play-state: paused; }
 
 /* curtain between pages (bambuk): rises on leave, lifts off the new page on a curve */
 .curtain { position: fixed; inset: 0; z-index: 150; pointer-events: none; background: var(--red); translate: 0 101%; visibility: hidden; }

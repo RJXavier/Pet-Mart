@@ -5,6 +5,15 @@ A static Next.js site for PetMart, an Australian shop that rehomes dogs and sell
 Orders are cash on delivery. Orders and adoption requests are kept in the browser's `localStorage`:
 there is no server, no database and no sign-in yet.
 
+![The splash screen animating: dogs flick through a bracket frame while PETMART rises and a counter runs to 100%, then Enter the shop is pressed and the panel lifts away to reveal the home page](docs/splash.gif)
+
+*The splash screen, shown on the first visit of each session: it waits for **Enter the shop**, then lifts
+away as the home page enters.*
+
+![The home page hero: ONE CART, Goldie the puppy in a bracket frame, FOR THE WHOLE DOG](docs/hero.png)
+
+*The home page hero.*
+
 ## Run it
 
 ```bash
@@ -53,7 +62,7 @@ app/
     admin.tsx        dashboard
   globals.css        all styles; the design tokens are the :root block in the "Index" section
 scripts/test-orders.mjs   assertions for orders.ts
-mockups/                  the five design directions (K was built)
+docs/                     README screenshots
 ```
 
 ## Design

@@ -1,116 +1,90 @@
-# PetSmart
+# PetMart
 
-A pet adoption and pet supplies store written in plain PHP. Customers can browse
-and adopt pets, shop for food, treats, toys and accessories, check out with cash
-on delivery, track their orders and leave reviews. Staff use the admin panel to
-manage the catalogue, process orders and review adoption requests.
+A static Next.js site for PetMart, an Australian shop that rehomes dogs and sells what they need.
 
-![PetSmart home page](docs/screenshots/home.png)
+Orders are cash on delivery. Orders and adoption requests are kept in the browser's `localStorage`:
+there is no server, no database and no sign-in yet.
 
-## Screenshots
-
-### Storefront
-
-| Store | Pet adoption (dark mode) |
-| --- | --- |
-| ![Store landing page with banner, pets and categories](docs/screenshots/store.png) | ![Pet listing in dark mode](docs/screenshots/pets-dark.png) |
-| **Product page** | **Cart** |
-| ![Product detail page](docs/screenshots/product.png) | ![Shopping cart with order summary](docs/screenshots/cart.png) |
-| **Sign in / sign up** | **My account** |
-| ![Sliding sign-in and sign-up panels](docs/screenshots/sign-in.png) | ![Customer order history](docs/screenshots/account.png) |
-
-**Mobile**
-
-![Home, store and pets pages on a phone](docs/screenshots/mobile.png)
-
-### Admin panel
-
-![Admin dashboard with revenue chart, best sellers and recent orders](docs/screenshots/admin-dashboard.png)
-
-| Products | Adoption requests |
-| --- | --- |
-| ![Product management table](docs/screenshots/admin-products.png) | ![Adoption request review](docs/screenshots/admin-adoptions.png) |
-
-## Features
-
-**Storefront (`/user`)**
-- Home page with live stats, featured pets and products
-- Pet listing with species/size filters and search, plus pet detail pages with an adoption request form
-- Store landing page, product catalogue with categories, search, sorting and pagination
-- Product pages with stock levels and related products
-- Session cart, checkout (cash on delivery, free delivery threshold), order confirmation and tracking, order cancellation while pending
-- Account area: order history, adoption requests (withdraw while pending), profile, password change, account deletion
-- Sign in / sign up with the original sliding panel design; secure password reset by email link
-- Reviews (moderated), contact form, About page
-- Dark / light mode that remembers your choice, responsive layout with the slide-out mobile menu
-
-**Admin (`/admin`)**
-- Dashboard with revenue and order totals, a 14-day revenue chart, best sellers, low-stock alerts, recent orders and pending adoptions
-- Products (with image upload, discount price, stock, featured/hidden), categories
-- Pets (with photo upload and status), adoption requests (approving one marks the pet adopted and declines the other requests)
-- Orders with status workflow (cancelling restocks items), customers (edit, send reset link, delete), reviews moderation, contact messages
-- Multiple admin accounts, password change
-
-**Security**
-- All queries use PDO prepared statements
-- Passwords hashed with `password_hash()` (bcrypt), so plaintext passwords are never stored or shown
-- CSRF tokens on every form; sign-out is a POST
-- Output escaping everywhere, hardened session cookies, session ID regeneration on login
-- Login, reset and contact rate limiting
-- Password reset tokens are random, stored hashed, single use and expire after 1 hour, and the response never reveals whether an email exists
-- Upload validation (real image check, 3 MB limit, random file names), with script execution disabled in `/uploads`
-- `includes/`, `database/`, `storage/` and `config.php` are blocked from the web
-
-## Requirements
-
-- PHP 7.4 or newer (8.x recommended) with `pdo_mysql` or `pdo_sqlite`, `mbstring` and `fileinfo`
-- MySQL 5.7+ / MariaDB 10.3+ (e.g. XAMPP), **or** SQLite for quick local testing
-
-## Setup with XAMPP (MySQL)
-
-1. Copy this folder into `C:\xampp\htdocs\` (any folder name works, e.g. `PetSmart`).
-2. Start **Apache** and **MySQL** from the XAMPP control panel.
-3. Create the database. Pick one of these:
-   - **Command line:** `C:\xampp\php\php.exe database\install.php`
-   - **phpMyAdmin:** open the *Import* tab and import `database/schema.mysql.sql`, then `database/seed.sql` (demo content).
-4. Open `http://localhost/PetSmart/`.
-5. Open `http://localhost/PetSmart/admin/` and create the first admin account. This page only works from the server itself. You can also run:
-   `php database/create-admin.php admin "Your Name"`
-
-Database credentials live in `config.php`. The defaults match XAMPP: `root` with no password, database `pet_smart`.
-
-## Quick start with SQLite (no MySQL needed)
+## Run it
 
 ```bash
-# in config.php set 'driver' => 'sqlite'
-php database/install.php
-php -S localhost:8000 router.php
+npm install
+npm run dev -- --port 3100   # http://localhost:3100/
+npm run build                # static export into out/
+npm test                     # order and delivery maths
 ```
 
-Then open http://localhost:8000.
+`out/` is plain HTML, CSS and JS and can be served from any static host.
 
-## Configuration (`config.php`)
+## Pages
 
-| Key | Purpose |
-| --- | --- |
-| `app.url` | Leave empty to auto-detect; set it if the site lives behind a proxy or alias |
-| `app.debug` | Shows detailed errors and a dev-only reset link when mail is logged. **Set to `false` in production.** |
-| `app.currency`, `app.delivery_fee`, `app.free_delivery_over` | Store pricing |
-| `db.*` | Database driver and credentials |
-| `mail.driver` | `log` writes emails to `storage/logs/mail.log`; `mail` uses PHP's `mail()` |
+| Route | What it is |
+|---|---|
+| `/` | Hero, a facts strip, category tiles, three dogs as fanned cards, Goldie's first year (with Add buttons), and delivery with the cart ruler |
+| `/dogs/` | The dog store: filter by size, one card per dog with an adoption request form, then how adoption works |
+| `/shop/` | The product store: sticky category pills, one block per category with its products, then the delivery ruler |
+| `/admin/` | Staff dashboard: key numbers, 14-day revenue, best sellers, and the order and adoption-request tables with their actions. **Load sample data** fills it for a demo |
 
-## Project layout
+The cart is a drawer on every page: cart, checkout, the visitor's orders and adoption requests.
+
+## Where things live
 
 ```
-admin/       admin panel pages (+ inc/ layout, assets/ Bootstrap template)
-user/        storefront pages (+ partials/, css/, js/, images/)
-includes/    bootstrap, database, auth, cart, mail and upload helpers
-database/    schema (MySQL + SQLite), demo seed, installer, create-admin
-storage/     logs and the SQLite database (not web-accessible)
-uploads/     product, pet and category images uploaded by admins
-docs/        README screenshots
+app/
+  data.ts            dogs, categories and products, money()
+  orders.ts          delivery rule ($79 free, else $9.95), totals, order and request status changes, dashboard stats
+  storage.ts         localStorage keys and the useStored hook
+  layout.tsx         fonts and the head script (splash, entrance and curtain classes)
+  page.tsx           home
+  dogs/page.tsx      dog store
+  shop/page.tsx      product store
+  admin/page.tsx     staff dashboard
+  components/
+    site.tsx         shared shell: providers, splash, nav, closing footer, reveals
+    nav.tsx          top bar and nav, Providers (cart and motion settings)
+    cart.tsx         cart state (CartProvider, useCart) and the drawer
+    motion-layer.tsx Splash (intro with Enter button) and Reveals (scroll reveals, page curtain)
+    dog-board.tsx    dog grid, filters and request form
+    shop.tsx         product store
+    first-year.tsx   first-year planner and the useToggle cart helper
+    ruler.tsx        cart on a dollar ruler against the free-delivery line
+    delivery.tsx     delivery section (ruler, facts, order tracker)
+    approval.tsx     "How adoption works" photo chapters (pinned by public/assets/moments)
+    admin.tsx        dashboard
+  globals.css        all styles; the design tokens are the :root block in the "Index" section
+scripts/test-orders.mjs   assertions for orders.ts
+mockups/                  the five design directions (K was built)
 ```
 
-## Reinstalling
+## Design
 
-`php database/install.php --fresh` **drops every PetSmart table** and recreates them with demo content.
+Paper ground (`#efeee9`), ink (`#121212`) and one red (`#c41d12`). Anton in capitals for headings and
+numbers, Inter for text. Square corners; round pills only for filters. Photographs sit inside bracket
+frames, blended into the paper.
+
+Motion:
+
+- **Splash:** shows on the first visit of each browser session and waits for **Enter the shop** (or
+  Escape). Open a new tab or clear session storage to see it again.
+- **Hero entrance:** plays once on load.
+- **Scroll reveals:** headings rise from behind a mask, photos open from a rounded clip, and lists deal
+  in one item at a time.
+- **Page curtain:** a red curtain covers the page when you follow a link to another page.
+- **Facts strip:** scrolls continuously across the home page.
+- **Fanned dog cards:** straighten on hover.
+
+All of it is skipped when the visitor has reduced motion turned on.
+
+## Content notes
+
+- The dogs, products and prices are sample listings. Prices are in AUD and are marked `data-assumed`
+  in the markup.
+- Photographs are from Unsplash. The photographers are credited in a comment in
+  `app/components/site.tsx`.
+
+## Before this goes live
+
+- Add sign-in in front of `/admin/`. Anyone who opens it now sees that browser's orders.
+- Move orders and requests from `localStorage` to a server. As it stands, staff only see orders placed in
+  the same browser.
+- Replace the sample dogs, products and prices with real ones.

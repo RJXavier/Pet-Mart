@@ -1,9 +1,7 @@
 # PetMart
 
-A static Next.js site for PetMart, an Australian shop that rehomes dogs and sells what they need.
-
-Orders are cash on delivery. Orders and adoption requests are kept in the browser's `localStorage`:
-there is no server, no database and no sign-in yet.
+What started as a university project between 3 people transformed into a Next.js site for PetMart, an shop that rehomes dogs and sells what they need. 
+We focused on making it different from general e-commerce sites and add our own flair to it.
 
 ![The splash screen animating: dogs flick through a bracket frame while PETMART rises and a counter runs to 100%, then Enter the shop is pressed and the panel lifts away to reveal the home page](docs/splash.gif)
 
@@ -82,17 +80,5 @@ Motion:
 - **Fanned dog cards:** straighten on hover.
 
 All of it is skipped when the visitor has reduced motion turned on.
+Photographs are from Unsplash.
 
-## Content notes
-
-- The dogs, products and prices are sample listings. Prices are in AUD and are marked `data-assumed`
-  in the markup.
-- Photographs are from Unsplash. The photographers are credited in a comment in
-  `app/components/site.tsx`.
-
-## Before this goes live
-
-- Add sign-in in front of `/admin/`. Anyone who opens it now sees that browser's orders.
-- Move orders and requests from `localStorage` to a server. As it stands, staff only see orders placed in
-  the same browser.
-- Replace the sample dogs, products and prices with real ones.
